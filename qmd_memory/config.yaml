@@ -1,0 +1,56 @@
+# QMD-Memory Configuration
+# Copy to ~/.qmd-memory/config.yaml and customize
+
+service:
+  host: 127.0.0.1
+  port: 8766
+  log_level: INFO
+
+qmd:
+  http_host: localhost
+  http_port: 8181
+  collections:
+    agent_sessions: ~/.qmd-collections/agent-sessions
+    project_context: ~/.qmd-collections/project-context
+    skills_library: ~/.qmd-collections/skills-library
+    insights_cache: ~/.qmd-collections/insights-cache
+
+storage:
+  data_dir: ~/.qmd-memory/data
+  content_hash_db: ~/.qmd-memory/data/content_hashes.sqlite
+  interactions_db: ~/.qmd-memory/data/interactions.sqlite
+
+memory:
+  budget_chars: 8000
+  default_top_k: 8
+  max_top_k: 20
+  idempotent_writes: true
+  hash_algorithm: sha256
+  hash_length: 16
+  self_improve_enabled: true
+  interaction_log_days: 30
+  optimization_interval_hours: 24
+  compress_old_memories: true
+  memory_age_days_for_compression: 7
+  summary_max_chars: 500
+
+collections:
+  priority:
+    - insights_cache
+    - skills_library
+    - project_context
+    - agent_sessions
+
+  categories:
+    high_value:
+      - decision
+      - bugfix
+      - optimization
+      - workflow
+      - research
+    medium_value:
+      - incident
+      - exploration
+    low_value:
+      - chat
+      - trivial
